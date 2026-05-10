@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام وائل - Solo Leveling</title>
+    <style>
+        :root { --blue: #00d2ff; --red: #ff0055; --bg: #050a14; }
+        body { background: var(--bg); color: white; font-family: sans-serif; padding: 20px; text-align: center; }
+        .window { border: 2px solid var(--blue); border-radius: 15px; padding: 20px; background: rgba(0,210,255,0.05); box-shadow: 0 0 20px var(--blue); }
+        .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+        .stat-card { background: #0d1117; border: 1px solid #1f3d5a; padding: 10px; border-radius: 8px; }
+        .stat-val { font-size: 22px; font-weight: bold; color: var(--blue); }
+        .quest { background: #161b22; margin: 15px 0; padding: 15px; border-radius: 10px; display: flex; justify-content: space-between; border-right: 4px solid var(--red); align-items: center; }
+        .done { border-right-color: #00ff00; opacity: 0.5; text-decoration: line-through; }
+        button { background: none; border: 1px solid var(--blue); color: var(--blue); padding: 8px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="window">
+        <h2 style="color: var(--blue);">STATUS WINDOW</h2>
+        <p>اللاعب: وائل | الرتبة: E</p>
+        <div class="stats">
+            <div class="stat-card"><div>STR</div><div id="str" class="stat-val">25</div></div>
+            <div class="stat-card"><div>INT</div><div id="int" class="stat-val">12</div></div>
+            <div class="stat-card"><div>AGI</div><div id="agi" class="stat-val">18</div></div>
+            <div class="stat-card"><div>Weight</div><div class="stat-val">110kg</div></div>
+        </div>
+    </div>
+    <h3 style="text-align: right; color: var(--red);">⚠️ المهام اليومية</h3>
+    <div class="quest" id="q1"><span>نط الحبل ➰</span><button onclick="up('str', 'q1')">إنجاز</button></div>
+    <div class="quest" id="q2"><span>سكس باك 🔥</span><button onclick="up('agi', 'q2')">إنجاز</button></div>
+    <div class="quest" id="q3"><span>5 كلمات إنجليزي 🇬🇧</span><button onclick="up('int', 'q3')">إنجاز</button></div>
+
+    <script>
+        ['str', 'int', 'agi'].forEach(id => {
+            if(localStorage.getItem(id)) document.getElementById(id).innerText = localStorage.getItem(id);
+        });
+        function up(id, q) {
+            const el = document.getElementById(id);
+            let newVal = parseInt(el.innerText) + 5;
+            el.innerText = newVal;
+            localStorage.setItem(id, newVal);
+            document.getElementById(q).classList.add('done');
+        }
+    </script>
+</body>
+</html>
